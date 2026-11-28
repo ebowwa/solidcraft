@@ -32,3 +32,15 @@ jobs:
         run: cargo build -p solidcraft --profile ci --locked
       - name: Start both window runners
         run: python3 tools/startup-smoke.py target/ci/solidcraft --runs 3
+  windows:
+    name: Windows startup smoke
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@1.99.1
+      - name: Build the app
+        run: cargo build -p solidcraft --profile ci --locked
+      - name: Start the app under different settings
+        shell: pwsh
+        run: tools/windows-startup-smoke.ps1 -Exe target/ci/solidcraft.exe
