@@ -41,7 +41,7 @@ def run_case(app: str, name: str, extra: dict) -> tuple[bool, str, float]:
         home.mkdir()
         crashes.mkdir()
         port = free_port()
-        token = "startup-smoke-token"
+        token = "5ca1ab1e" * 4  # the app takes 32 hex characters or more
         env = dict(os.environ)
         env.update({
             "HOME": str(home),
